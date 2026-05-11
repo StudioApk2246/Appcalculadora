@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Titanium Pro Elite</title>
+  
+  <style>
+    :root {
+      /* RETORNO À PALETA INICIAL */
+      --titanium: #1e1e1e;     /* Cor inicial da carcaça */
+      --lcd-bg: #d1d5db;      
+      --btn-num: #3a3a3a;      
+      --btn-accent: #b06666;   
+      --btn-func: #2d2d2d;     
+      --text: #ffffff;
+      --lcd-text: #1a1a1a;    
+    }
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #000;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* CARCAÇA: Retorno ao Titânio Escuro inicial */
+    .device {
+      width: 98vw;
+      height: 98vh;
+      background: var(--titanium);
+      border-radius: 25px; 
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 15px 12px;
+      border: 1.5px solid #333;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    }
+
+    .solar-panel {
+      width: 110px;
+      height: 22px;
+      background: #111;
+      border: 1px solid #000;
+      border-radius: 4px;
+      margin: 2px auto 8px;
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+    }
+    .solar-panel div { flex: 1; background: #2a1f1f; }
+
+    .bezel {
+      background: #000;
+      padding: 8px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .lcd {
+      background: var(--lcd-bg);
+      height: 170px;
+      border-radius: 4px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      border: 1px solid #9ca3af;
+      overflow: hidden;
+    }
+
+    #history {
+      color: #374151; 
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      width: 100%;
+      text-align: right;
+      height: 1.5rem;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: Arial, sans-serif;
+    }
+
+    #main-val {
+      color: var(--lcd-text);
+      font-size: 4.8rem; 
+      font-weight: 900;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: Arial, sans-serif;
+      transition: font-size 0.2s ease; 
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(7, 1fr);
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      font-size: 1.6rem; 
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      background: var(--btn-num); 
+      box-shadow: 0 4px 0 #000;
+      transition: all 0.05s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #000;
+      filter: brightness(0.9);
+    }
+
+    .btn-red { background: var(--btn-accent); }  
+    .btn-func { background: var(--btn-func); color: #aaa; font-size: 1rem; }
+    .btn-equal { grid-column: span 4; font-size: 2.2rem; }
+
+    /* MARCA: Reajustada para o fundo escuro */
+    .brand {
+      text-align: center;
+      margin-top: 18px; 
+      color: #cbd5e0;  
+      font-size: 0.75rem; 
+      font-weight: 800; 
+      letter-spacing: 5px; 
+      text-transform: uppercase;
+      opacity: 0.7; 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device">
+    <div class="solar-panel">
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <div class="bezel">
+      <div class="lcd">
+        <div id="history"></div>
+        <input type="text" id="main-val" value="0" readonly>
+      </div>
+    </div>
+
+    <div class="keypad">
+      <button class="btn-func" onclick="addFunc('Math.sin(')">sin</button>
+      <button class="btn-func" onclick="addFunc('Math.cos(')">cos</button>
+      <button class="btn-func" onclick="addFunc('Math.tan(')">tan</button>
+      <button class="btn-red" onclick="clearDisplay()">AC</button>
+
+      <button class="btn-func" onclick="addFunc('Math.sqrt(')">√</button>
+      <button class="btn-func" onclick="addOp('**')">xʸ</button>
+      <button class="btn-func" onclick="addVal('Math.PI')">π</button>
+      <button class="btn-red" onclick="backspace()">DEL</button>
+
+      <button onclick="addNum('7')">7</button>
+      <button onclick="addNum('8')">8</button>
+      <button onclick="addNum('9')">9</button>
+      <button onclick="addOp('/')">÷</button>
+
+      <button onclick="addNum('4')">4</button>
+      <button onclick="addNum('5')">5</button>
+      <button onclick="addNum('6')">6</button>
+      <button onclick="addOp('*')">×</button>
+
+      <button onclick="addNum('1')">1</button>
+      <button onclick="addNum('2')">2</button>
+      <button onclick="addNum('3')">3</button>
+      <button onclick="addOp('-')">−</button>
+
+      <button onclick="addNum('0')">0</button>
+      <button onclick="addNum('.')">.</button>
+      <button onclick="addOp('/100')">%</button>
+      <button onclick="addOp('+')">+</button>
+
+      <button class="btn-equal btn-red" onclick="calculate()">=</button>
+    </div>
+
+    <div class="brand">Titanium Pro Elite</div>
+  </div>
+
+  <script>
+    const mainVal = document.getElementById('main-val');
+    const history = document.getElementById('history');
+    let expression = "";
+    let isEvaluated = false;
+
+    function adjustFontSize() {
+      const len = mainVal.value.length;
+      if (len <= 7) mainVal.style.fontSize = "4.8rem";
+      else if (len === 8) mainVal.style.fontSize = "4.0rem";
+      else if (len === 9) mainVal.style.fontSize = "3.5rem";
+      else if (len === 10) mainVal.style.fontSize = "3.1rem";
+      else if (len === 11) mainVal.style.fontSize = "2.8rem";
+      else if (len === 12) mainVal.style.fontSize = "2.5rem";
+      else mainVal.style.fontSize = "2.1rem";
+    }
+
+    function addNum(num) {
+      if (isEvaluated || mainVal.value === "0") {
+        mainVal.value = num;
+        isEvaluated = false;
+      } else {
+        if(mainVal.value.length < 16) mainVal.value += num;
+      }
+      expression += num;
+      adjustFontSize();
+      vibe(15);
+    }
+
+    function addOp(op) {
+      isEvaluated = false;
+      expression += op;
+      updateHistory();
+      if (op !== '/100') mainVal.value = "0"; 
+      else calculate(); 
+      adjustFontSize();
+      vibe(20);
+    }
+
+    function addFunc(func) {
+      expression += func;
+      updateHistory();
+      mainVal.value = "0";
+      adjustFontSize();
+      vibe(20);
+    }
+
+    function addVal(val) {
+      expression += val;
+      mainVal.value = val.includes('PI') ? "3.141592" : "2.71828";
+      adjustFontSize();
+      vibe(20);
+    }
+
+    function updateHistory() {
+      history.innerText = expression
+        .replace(/Math\./g, '')
+        .replace(/\*\*/g, '^')
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷')
+        .replace(/\/100/g, '%');
+    }
+
+    function clearDisplay() {
+      expression = "";
+      history.innerText = "";
+      mainVal.value = "0";
+      isEvaluated = false;
+      adjustFontSize();
+      vibe(40);
+    }
+
+    function backspace() {
+      expression = expression.slice(0, -1);
+      mainVal.value = mainVal.value.length > 1 ? mainVal.value.slice(0, -1) : "0";
+      updateHistory();
+      adjustFontSize();
+      vibe(20);
+    }
+
+    function calculate() {
+      try {
+        const open = (expression.match(/\(/g) || []).length;
+        const close = (expression.match(/\)/g) || []).length;
+        for(let i=0; i<open-close; i++) expression += ")";
+
+        let result = eval(expression);
+        if (!Number.isInteger(result)) result = parseFloat(result.toFixed(8));
+
+        history.innerText = expression.replace(/Math\./g, '').replace(/\*/g, '×').replace(/\/100/g, '%') + " =";
+        mainVal.value = result.toString();
+        expression = result.toString();
+        isEvaluated = true;
+        adjustFontSize();
+        vibe([30, 15, 30]);
+      } catch (e) {
+        mainVal.style.fontSize = "3rem";
+        mainVal.value = "ERRO";
+        expression = "";
+      }
+    }
+
+    function vibe(ms) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+  </script>
+</body>
+</html>
